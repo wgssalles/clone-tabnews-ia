@@ -1,7 +1,11 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
-import Confetti from "react-confetti";
+
+// O confete é decorativo: carrega a biblioteca só depois da hidratação,
+// fora do bundle inicial da página.
+const Confetti = dynamic(() => import("react-confetti"), { ssr: false });
 
 export default function Confete() {
   const [tamanho, setTamanho] = useState(null);

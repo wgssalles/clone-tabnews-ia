@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { connection } from "next/server";
 import Confete from "./confete";
 
@@ -19,10 +20,20 @@ async function buscarTotalDeConteudos() {
   }
 }
 
-export default async function Home() {
+async function TotalDeConteudos() {
   await connection();
   const total = await buscarTotalDeConteudos();
 
+  return (
+    <p className="total">
+      {total !== null
+        ? `${total.toLocaleString("pt-BR")} conteúdos publicados no TabNews`
+        : "Não foi possível carregar o total de conteúdos do TabNews"}
+    </p>
+  );
+}
+
+export default function Home() {
   return (
     <main>
       <Confete />
@@ -32,11 +43,15 @@ export default async function Home() {
         internet para quem trabalha com tecnologia e precisa consumir conteúdos
         com valor concreto
       </p>
-      <p className="total">
-        {total !== null
-          ? `${total.toLocaleString("pt-BR")} conteúdos publicados no TabNews`
-          : "Não foi possível carregar o total de conteúdos do TabNews"}
-      </p>
+      <Suspense
+        fallback={
+          <p className="total" aria-busy="true">
+            Carregando total de conteúdos do TabNews…
+          </p>
+        }
+      >
+        <TotalDeConteudos />
+      </Suspense>
       <a href={URL_TABNEWS} target="_blank" rel="noopener noreferrer">
         Acesse o TabNews oficial
       </a>
