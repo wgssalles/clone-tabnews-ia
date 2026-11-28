@@ -1,0 +1,11 @@
+# Build e dependências
+.next
+out
+build
+node_modules
+package-lock.json
+
+# Skills de agentes de IA instaladas de terceiros
+.agents
+.claude
+skills-lock.json
