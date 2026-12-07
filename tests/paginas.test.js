@@ -8,7 +8,9 @@ describe("Página inicial", () => {
     const html = await resposta.text();
 
     expect(resposta.status).toBe(200);
-    expect(html).toContain("Em Construção");
+    // Verifica o título visível: o texto também aparece no <title> e nos
+    // dados de metadata que o Next.js embute na página.
+    expect(html).toMatch(/<h1[^>]*>Em Construção<\/h1>/);
   });
 });
 
