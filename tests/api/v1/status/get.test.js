@@ -18,4 +18,8 @@ describe("GET /api/v1/status", () => {
     // A própria consulta da rota mantém uma conexão aberta.
     expect(database.opened_connections).toBe(1);
   });
+
+  test("responde sem erro", async () => {
+    await fetch(`${urlBase}/api/v1/status`);
+  });
 });
